@@ -1,0 +1,16 @@
+version: '3.9'
+services:
+  fastapi:
+    build: .
+    container_name: fastapi-dev
+    ports:
+      - "8000:8000"
+      - "2000:2000" 
+    volumes:
+      - .:/app
+    command: uvicorn prueba_docker:app --host 0.0.0.0 --port 8000 --reload
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      TCP_IP: "0.0.0.0"
+      TCP_PORT: "2000"
